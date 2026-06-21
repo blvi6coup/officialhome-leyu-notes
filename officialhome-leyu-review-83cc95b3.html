@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>乐鱼体育 · 轻量指南介绍页</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      background: linear-gradient(145deg, #fce4b3 0%, #f7d9a0 35%, #f2c98b 70%, #ebbc7a 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem 1rem;
+      color: #2e241b;
+    }
+
+    .page {
+      max-width: 1100px;
+      width: 100%;
+    }
+
+    /* 轻量导航 */
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 1.25rem;
+      background: rgba(255, 247, 235, 0.7);
+      backdrop-filter: blur(6px);
+      border-radius: 60px;
+      box-shadow: 0 4px 12px rgba(120, 70, 20, 0.08);
+      margin-bottom: 2.8rem;
+    }
+
+    .nav-brand {
+      font-weight: 600;
+      font-size: 1.3rem;
+      letter-spacing: 0.5px;
+      color: #5f3d28;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.95rem;
+      padding: 0.3rem 0.8rem;
+      border-radius: 40px;
+      color: #4f3726;
+      background: transparent;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .nav-links a:hover {
+      background: #e3cbaa;
+      color: #2b1b11;
+    }
+
+    /* hero-简明介绍 */
+    .hero {
+      background: #fffffffa;
+      backdrop-filter: blur(2px);
+      border-radius: 36px;
+      padding: 2.8rem 2.2rem 2.4rem;
+      box-shadow: 0 12px 28px rgba(140, 80, 30, 0.10);
+      margin-bottom: 2.8rem;
+      border: 1px solid rgba(255, 235, 200, 0.5);
+    }
+
+    .hero h1 {
+      font-size: 2.2rem;
+      font-weight: 520;
+      letter-spacing: -0.3px;
+      line-height: 1.2;
+      margin-bottom: 1.1rem;
+      color: #3d2a1c;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      line-height: 1.65;
+      color: #3d2e23;
+      max-width: 80%;
+      margin-bottom: 1.6rem;
+    }
+
+    .hero .mention {
+      display: inline-block;
+      background: #f0dfc7;
+      padding: 0.4rem 1.2rem;
+      border-radius: 60px;
+      font-size: 0.95rem;
+    }
+
+    .hero .mention a {
+      color: #3d2a1c;
+      text-decoration: underline solid #b3895c 1px;
+      text-underline-offset: 4px;
+      font-weight: 500;
+    }
+
+    .hero .mention a:hover {
+      background: #e3c199;
+      text-decoration: none;
+      border-radius: 20px;
+      padding: 0 0.3rem;
+    }
+
+    /* 三个场景模块 —— 卡片式 */
+    .scenes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.8rem;
+      margin-bottom: 2.8rem;
+    }
+
+    .scene-card {
+      background: #fffffffa;
+      border-radius: 30px;
+      padding: 2rem 1.6rem 1.8rem;
+      box-shadow: 0 6px 16px rgba(100, 60, 20, 0.07);
+      transition: transform 0.15s, box-shadow 0.2s;
+      border: 1px solid #f7e6d0;
+    }
+
+    .scene-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 26px rgba(110, 70, 30, 0.10);
+      border-color: #e4cbb0;
+    }
+
+    .scene-card h3 {
+      font-size: 1.35rem;
+      font-weight: 500;
+      margin-bottom: 0.9rem;
+      color: #38261a;
+      letter-spacing: -0.2px;
+    }
+
+    .scene-card p {
+      font-size: 0.98rem;
+      line-height: 1.6;
+      color: #493a2d;
+    }
+
+    .scene-card .tag {
+      display: inline-block;
+      margin-top: 1rem;
+      background: #efe2d1;
+      padding: 0.2rem 1rem;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      color: #3a2b1f;
+    }
+
+    /* 常见说明 紧凑区域 */
+    .faq-summary {
+      background: #fffcf6f0;
+      backdrop-filter: blur(2px);
+      border-radius: 34px;
+      padding: 2rem 2rem 1.8rem;
+      box-shadow: 0 8px 20px rgba(100, 60, 25, 0.06);
+      margin-bottom: 2rem;
+      border: 1px solid #f4dfc5;
+    }
+
+    .faq-summary h2 {
+      font-size: 1.5rem;
+      font-weight: 490;
+      letter-spacing: -0.1px;
+      margin-bottom: 1.2rem;
+      color: #3f2c1e;
+    }
+
+    .faq-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      padding: 0.9rem 0;
+      border-bottom: 1px dashed #dccbb8;
+    }
+
+    .faq-item:last-of-type {
+      border-bottom: none;
+    }
+
+    .faq-q {
+      font-weight: 500;
+      font-size: 1rem;
+      color: #3b2a1d;
+    }
+
+    .faq-a {
+      font-size: 0.93rem;
+      line-height: 1.5;
+      color: #5b4636;
+    }
+
+    .faq-a a {
+      color: #5b3d28;
+      text-decoration: underline wavy #bfa080 1px;
+      text-underline-offset: 3px;
+      font-weight: 450;
+    }
+
+    .faq-a a:hover {
+      background: #e7d3bd;
+      text-decoration: none;
+      border-radius: 12px;
+      padding: 0 0.3rem;
+    }
+
+    /* 底部脚注 */
+    .footer-note {
+      text-align: center;
+      padding: 1.2rem 0.5rem 0.8rem;
+      color: #4a382b;
+      font-size: 0.85rem;
+      border-top: 1px solid #dcc2aa;
+      margin-top: 1.2rem;
+      opacity: 0.9;
+    }
+
+    .footer-note a {
+      color: #3c2c20;
+      text-decoration: underline;
+    }
+
+    /* 响应式调整 */
+    @media (max-width: 650px) {
+      body {
+        padding: 1.5rem 0.8rem;
+      }
+      .hero h1 {
+        font-size: 1.8rem;
+      }
+      .hero p {
+        max-width: 100%;
+      }
+      .nav {
+        flex-direction: column;
+        gap: 0.6rem;
+        padding: 0.9rem 1rem;
+        border-radius: 40px;
+      }
+      .nav-links {
+        justify-content: center;
+      }
+      .faq-summary {
+        padding: 1.6rem 1.2rem;
+      }
+      .scene-card {
+        padding: 1.6rem 1rem;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .hero h1 {
+        font-size: 1.5rem;
+      }
+      .hero {
+        padding: 1.8rem 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- 顶部导航 (轻量) -->
+  <nav class="nav">
+    <div class="nav-brand">← 乐鱼 · 简引</div>
+    <div class="nav-links">
+      <a href="#">指南</a>
+      <a href="#">场景</a>
+      <a href="#">说明</a>
+    </div>
+  </nav>
+
+  <!-- 核心介绍 hero -->
+  <div class="hero">
+    <h1>关于乐鱼体育 · 一份简明指南</h1>
+    <p>
+      如果你正寻找一种直接的方式了解这个平台，这里有一份平实的叙述。从日常访问到功能概括，我们试着把重点放在「如何更顺畅地使用」上。下面几个方向或许对你有帮助。
+    </p>
+    <div class="mention">
+      ⚡ 直接访问：<a href="https://officialhome-leyu.com.cn">乐鱼体育</a>
+    </div>
+  </div>
+
+  <!-- 三个场景模块 -->
+  <div class="scenes-grid">
+    <div class="scene-card">
+      <h3>📱 日常浏览</h3>
+      <p>使用浏览器打开站点，界面适配手机与电脑。无需额外软件，网络通畅即可。收藏夹里放一个链接最省事。</p>
+      <span class="tag">稳定连接</span>
+    </div>
+    <div class="scene-card">
+      <h3>🔐 关于账户</h3>
+      <p>新用户按页面指引完成注册，注意保管密码。建议绑定常用联系方式，方便找回或验证。老用户直接登录即可。</p>
+      <span class="tag">安全提醒</span>
+    </div>
+    <div class="scene-card">
+      <h3>🧭 内容与导航</h3>
+      <p>页面主要分为几个功能区块：体育项目浏览、活动信息、个人中心。横向菜单和首页入口都可以快速跳转。</p>
+      <span class="tag">清晰分区</span>
+    </div>
+  </div>
+
+  <!-- 常见说明 (faq摘要) -->
+  <div class="faq-summary">
+    <h2>一些常见说明</h2>
+    <div class="faq-item">
+      <div class="faq-q">• 访问时页面加载较慢？</div>
+      <div class="faq-a">先检查本地网络环境，或尝试切换 Wi-Fi / 数据。如果持续异常，可能是临时维护，稍后再试。</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">• 我该从哪里获取最新信息？</div>
+      <div class="faq-a">通常首页公告区域和「消息」栏目会更新。你也可以直接进入 <a href="https://officialhome-leyu.com.cn">乐鱼体育</a> 查看最新动态。</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">• 关于链接与跳转的提醒</div>
+      <div class="faq-a">尽量通过官方渠道或上面提到的地址进入，避免使用来源不明的第三方链接。认准域名即可。</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">• 移动端浏览器兼容吗？</div>
+      <div class="faq-a">主流浏览器均适配（Chrome、Safari、Edge 等）。如遇排版异常，可尝试更新浏览器或清缓存。</div>
+    </div>
+  </div>
+
+  <!-- 脚注 -->
+  <div class="footer-note">
+    <span>— 轻量介绍 · 乐鱼体育 —</span><br>
+    <span style="font-size: 0.8rem;">内容仅供参考，请以实际页面为准。</span>
+  </div>
+
+</div>
+</body>
+</html>
