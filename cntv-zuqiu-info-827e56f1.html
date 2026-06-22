@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>足球直播简明指南 | cntv-zuqiu.com</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif; background: #f8f8fa; color: #1f2937; line-height: 1.6; }
+
+        /* 深色头图 hero */
+        .hero {
+            background: linear-gradient(145deg, #121826 0%, #1e2433 100%);
+            color: #e8ecf1;
+            padding: 5rem 1.5rem 4.5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: -30%; right: -10%;
+            width: 280px; height: 280px;
+            background: radial-gradient(circle at 30% 40%, rgba(59,130,246,0.08), transparent 70%);
+            pointer-events: none;
+        }
+        .hero h1 {
+            font-size: 2.6rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.75rem;
+            position: relative;
+        }
+        .hero p {
+            font-size: 1.05rem;
+            max-width: 640px;
+            margin: 0 auto 2rem;
+            color: #b5c0d4;
+            font-weight: 350;
+        }
+        .hero .sub {
+            display: inline-block;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.08);
+            padding: 0.4rem 1rem;
+            border-radius: 60px;
+            font-size: 0.85rem;
+            color: #9aa9c4;
+            backdrop-filter: blur(2px);
+        }
+
+        /* 内容容器 */
+        .container {
+            max-width: 880px;
+            margin: 0 auto;
+            padding: 0 1.2rem;
+        }
+
+        /* 浅色正文区 */
+        .section {
+            padding: 3.5rem 0 2.8rem;
+        }
+        .section h2 {
+            font-size: 1.7rem;
+            font-weight: 500;
+            margin-bottom: 1.2rem;
+            letter-spacing: -0.01em;
+            color: #111827;
+            border-left: 4px solid #3b82f6;
+            padding-left: 1rem;
+        }
+        .section p {
+            margin-bottom: 1rem;
+            color: #374151;
+        }
+
+        /* 卡片网格 —— 优势区 */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.6rem;
+            margin: 1.8rem 0;
+        }
+        .card {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 1.8rem 1.4rem;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.02), 0 1px 3px rgba(0,0,0,0.03);
+            border: 1px solid #edf0f5;
+            transition: box-shadow 0.2s;
+        }
+        .card:hover {
+            box-shadow: 0 8px 18px rgba(0,0,0,0.04);
+        }
+        .card h3 {
+            font-size: 1.15rem;
+            font-weight: 500;
+            margin-bottom: 0.4rem;
+            color: #1e293b;
+        }
+        .card p {
+            font-size: 0.95rem;
+            color: #4b5563;
+            margin-bottom: 0;
+        }
+
+        /* faq 摘要 */
+        .faq-item {
+            padding: 0.9rem 0;
+            border-bottom: 1px solid #e9ecf2;
+        }
+        .faq-item:last-child { border-bottom: none; }
+        .faq-q {
+            font-weight: 500;
+            color: #1f2937;
+            margin-bottom: 0.3rem;
+        }
+        .faq-a {
+            color: #4b5563;
+            font-size: 0.95rem;
+        }
+
+        /* 链接强调色 */
+        a {
+            color: #2563eb;
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border 0.2s, color 0.2s;
+        }
+        a:hover {
+            color: #1d4ed8;
+            border-bottom-color: #2563eb;
+        }
+
+        /* 底部 */
+        .footer {
+            background: #171c27;
+            color: #9ca3af;
+            text-align: center;
+            padding: 2rem 1rem;
+            font-size: 0.85rem;
+            margin-top: 2rem;
+        }
+        .footer a {
+            color: #94a3b8;
+            border-bottom: 1px solid transparent;
+        }
+        .footer a:hover {
+            color: #d1d9e6;
+            border-bottom-color: #65748c;
+        }
+
+        /* 响应式 */
+        @media (max-width: 640px) {
+            .hero h1 { font-size: 2rem; }
+            .grid-2 { grid-template-columns: 1fr; gap: 1.2rem; }
+            .section h2 { font-size: 1.4rem; }
+            .hero { padding: 3.5rem 1.2rem 3rem; }
+            .container { padding: 0 1rem; }
+        }
+        @media (min-width: 768px) {
+            .hero p { font-size: 1.1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- hero 区 -->
+    <header class="hero">
+        <span class="sub">简明指南 · 开赛提醒</span>
+        <h1>足球直播，跟紧每一场</h1>
+        <p>无论联赛还是杯赛，用最直接的方式找到正在进行的比赛。这里是一份关于 <strong>cntv-zuqiu</strong> 的使用思路与访问备忘。</p>
+        <div style="margin-top: 0.6rem; font-size: 0.9rem; color: #8192af;">⚽ 从开球到终场，只差一个页面</div>
+    </header>
+
+    <!-- 优势区 -->
+    <div class="section">
+        <div class="container">
+            <h2>为什么可以留意这里</h2>
+            <p>不是每个平台都能让人快速判断比赛是否已开始、何时变阵。下面几个特点让日常观赛更省心：</p>
+            <div class="grid-2">
+                <div class="card">
+                    <h3>赛程即看即用</h3>
+                    <p>无需层层跳转，页面直接陈列当日焦点场次及开球时间，减少翻找消耗。</p>
+                </div>
+                <div class="card">
+                    <h3>提醒更轻巧</h3>
+                    <p>如果你只是想知道某场是否已经开始，用这个页面比打开电视或 app 更快。</p>
+                </div>
+                <div class="card">
+                    <h3>直播源聚合</h3>
+                    <p>一个页面覆盖多个主流联赛转播信号，适合同时关注不同场次的用户。</p>
+                </div>
+                <div class="card">
+                    <h3>无冗余信息</h3>
+                    <p>没有弹窗、排行榜或闲聊推荐，只保留比赛名称、时间和直播入口。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 说明区（从简明指南切入） -->
+    <div class="section" style="background: #ffffff; padding-top: 2.8rem; padding-bottom: 2.8rem; border-top: 1px solid #ecf0f5; border-bottom: 1px solid #ecf0f5;">
+        <div class="container">
+            <h2>简明使用指南</h2>
+            <p>如果第一次使用这类聚合页，可以记住两个动作：打开页面→找到想看的赛事。很多用户只是需要确认“现在有没有球赛”或者“第几台在播”。</p>
+            <p>默认情况下，页面顶部会列出最近开赛的几场，时间按 24 小时制排列。假如你发现某个时段场次为空，说明目前处于比赛间歇。你可以把 <a href="https://cntv-zuqiu.com">足球直播</a> 放在书签栏，下次想看时直接点开，不必再搜索。</p>
+            <p style="margin-top: 1.2rem; background: #f3f6fb; padding: 0.8rem 1.2rem; border-radius: 12px; font-size: 0.95rem; border-left: 3px solid #3b82f6;">📌 另外，赛前 15–20 分钟页面通常就会更新“即将开始”的标识，你可以据此决定是否提前打开。</p>
+        </div>
+    </div>
+
+    <!-- FAQ 摘要 -->
+    <div class="section">
+        <div class="container">
+            <h2>常见疑问摘要</h2>
+            <div class="faq-item">
+                <div class="faq-q">⚡ 页面上的比赛信息多久更新一次？</div>
+                <div class="faq-a">通常每 2–3 分钟同步一次赛程与直播状态，开球时间与实际转播可能会有 1 分钟以内的延迟。</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q">📡 需要注册或登录才能看直播吗？</div>
+                <div class="faq-a">不需要。这个页面只提供聚合指引，点击后直接跳转至转播源。所有直播信号均为平台自有或授权渠道。</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q">📱 手机浏览器打开效果如何？</div>
+                <div class="faq-a">页面针对移动端做了适中优化，卡片与字体在窄屏下自动重排。建议横屏观看比赛画面以获得更好体验。</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q">⏳ 为什么有时显示“暂无直播”？</div>
+                <div class="faq-a">在五大联赛休赛期、凌晨时段或工作人员维护期间，页面可能没有正在进行的场次。可以稍后再来。</div>
+            </div>
+            <p style="margin-top: 1.4rem; font-size: 0.9rem; color: #6b7280;">如果你仍有疑问，可以访问 <a href="https://cntv-zuqiu.com">足球直播</a> 页面，查看页面底部的简短说明。</p>
+        </div>
+    </div>
+
+    <!-- 底部 & 链接（已经嵌入两个自然链接，分别在上文与 FAQ 后）-->
+    <footer class="footer">
+        <div class="container">
+            <p style="margin-bottom: 0.6rem;">cntv-zuqiu.com · 仅提供赛程索引与转播指引</p>
+            <p>反馈建议 · <a href="#">关于聚合</a></p>
+            <p style="margin-top: 1rem; color: #6f7b92; font-size: 0.75rem;">比赛信息仅供参考，实际时间以电视台或官方公告为准。</p>
+        </div>
+    </footer>
+
+</body>
+</html>
